@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NETRA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- ================= PART 1: HEADER STRUCTURE ================= -->
+    <header class="topbar">
+        <!-- NETRA logo and project title -->
+        <div class="brand">
+            <div class="brand-logo">N</div>
+            <div>
+                <h1>NETRA</h1>
+                <p>ROBOT MISSION CONTROL</p>
+            </div>
+        </div>
+
+        <!-- Navigation links for sections added across later parts -->
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#fleet">Fleet</a>
+            <a href="#telemetry">Telemetry</a>
+            <a href="#alerts">Alerts</a>
+        </nav>
+
+        <!-- System status, clock and dispatch button -->
+        <div class="header-right">
+            <span class="online-dot"></span>
+            <span>SYSTEM ONLINE</span>
+            <strong id="clock">--:--:--</strong>
+            <button id="dispatch-open" type="button">+ Dispatch Mission</button>
+        </div>
+    </header>
+
+    <!-- ================= PART 3: MAIN DASHBOARD ================= -->
+    <!-- New in Part 3: all upcoming dashboard sections go inside main. -->
+    <main class="page">
+
+        <!-- ================= PART 3: KPI CARDS ================= -->
+        <!-- Part 5 calculates three KPI values; alerts remain a placeholder. -->
+        <section class="kpi-grid" aria-label="Dashboard key performance indicators">
+
+            <article class="kpi-card">
+                <span>ROVERS ONLINE</span>
+                <h2 id="online-count">6 / 6</h2>
+                <p>Active rover units</p>
+            </article>
+
+            <article class="kpi-card">
+                <span>AVERAGE BATTERY</span>
+                <h2 id="average-battery">76%</h2>
+                <p>Fleet battery level</p>
+            </article>
+
+            <article class="kpi-card">
+                <span>OPEN ALERTS</span>
+                <h2 id="alert-count">0</h2>
+                <p>Requires attention</p>
+            </article>
+
+            <article class="kpi-card">
+                <span>DISTANCE TODAY</span>
+                <h2 id="distance">13.6 km</h2>
+                <p>Total simulated distance</p>
+            </article>
+
+        </section>
+
+        <!-- ================= PART 4: DASHBOARD HEADING ================= -->
+        <section id="dashboard" class="section-heading">
+            <div>
+                <h2>Fleet Overview</h2>
+                <p>Monitor all campus rover activities.</p>
+            </div>
+            <span class="live-tag">● LIVE MONITORING</span>
+        </section>
+
+        <!-- ================= PART 4: FLEET MANAGEMENT ================= -->
+        <section class="panel" id="fleet">
+            <div class="panel-title">
+                <div>
+                    <h2>Fleet Management</h2>
+                    <p>Campus rover information</p>
+                </div>
+                <!-- Part 5: Search filters the fleet by rover ID or zone. -->
+                <input type="search" id="rover-search"
+                       placeholder="Search rover or zone..." aria-label="Search rover or zone">
+            </div>
+
+            <!-- Scrollable rover information table -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rover ID</th>
+                            <th>Zone</th>
+                            <th>Status</th>
+                            <th>Battery</th>
+                            <th>Temperature</th>
+                            <th>Sonar Distance</th>
+                            <th>Speed</th>
+                        </tr>
+                    </thead>
+                    <!-- Part 5: JavaScript generates the rover records. -->
+                    <tbody id="fleet-body"></tbody>
+                </table>
+            </div>
+            <p class="table-note">
+                Select a rover row to view its sensor readings and telemetry history.
+            </p>
+        </section>
+
+        <section class="panel media-panel" aria-labelledby="media-title">
+            <div class="panel-title">
+                <div>
+                    <h2 id="media-title">Rover Media</h2>
+                    <p>Model image and demonstration video</p>
+                </div>
+            </div>
+            <div class="media-grid">
+                <div class="media-card">
+                    <img src="media/rover_model.webp" alt="NETRA rover model">
+                </div>
+                <div class="media-card">
+                    <video controls preload="metadata" aria-label="NETRA rover demonstration video">
+                        <source src="media/rover_demo.mp4" type="video/mp4">
+                        Your browser does not support embedded video.
+                    </video>
+                </div>
+            </div>
+        </section>
+
+ <!-- Parts 6–16 continue here. -->
+
+    </main>
+
+    <!-- ================= PART 2: LIVE CLOCK ================= -->
+    <script src="script.js"></script>
+</body>
+</html>
